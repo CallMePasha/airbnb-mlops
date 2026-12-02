@@ -4,6 +4,7 @@
 
 Ноутбук `notebooks/01_read_data.ipynb` читает данные из S3.
 В `notebooks/01_training.ipynb` обучается модель для предсказания цены жилья.
+В `notebooks/02_pipeline.ipynb` создаётся и сохраняется Pipeline.
 
 ## Структура проекта
 
@@ -11,6 +12,7 @@
 notebooks/
   01_read_data.ipynb - чтение данных из S3
   01_training.ipynb  - обучение модели
+  02_pipeline.ipynb  - обучение и сохранение Pipeline
 .env.example         - шаблон переменных окружения
 .gitignore           - исключения Git
 pyproject.toml       - зависимости проекта
