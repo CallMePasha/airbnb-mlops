@@ -2,7 +2,22 @@
 
 Учебный проект по курсу ML/DLOps на основе данных Inside Airbnb.
 
-Пилотный ноутбук `01_read_data.ipynb` читает данные из S3.
+Ноутбук `notebooks/01_read_data.ipynb` читает данные из S3.
+В `notebooks/01_training.ipynb` обучается модель для предсказания цены жилья.
+
+## Структура проекта
+
+```text
+notebooks/
+  01_read_data.ipynb - чтение данных из S3
+  01_training.ipynb  - обучение модели
+.env.example         - шаблон переменных окружения
+.gitignore           - исключения Git
+pyproject.toml       - зависимости проекта
+requirements.txt     - зависимости для pip
+uv.lock              - зафиксированные зависимости uv
+README.md            - описание проекта
+```
 
 ## Используемое окружение
 
@@ -60,6 +75,6 @@ cp .env.example .env
 
 ## Запуск
 
-1. Откройте `01_read_data.ipynb` в VS Code.
+1. Откройте ноутбук из папки `notebooks` в VS Code.
 2. Выберите Python-интерпретатор из `.venv`.
 3. Последовательно выполните ячейки ноутбука.
