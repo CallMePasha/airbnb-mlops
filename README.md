@@ -1,6 +1,7 @@
 # Airbnb MLOps
 
 Учебный проект по курсу ML/DLOps на основе данных Inside Airbnb.
+Задача - предсказать цену жилья по его характеристикам.
 
 ## Структура проекта
 
@@ -75,6 +76,8 @@ python -m pip install -r requirements.txt
 ```bash
 cp .env.example .env
 ```
+
+Переменные: `KEY_ID`, `ACCESS_KEY`, `S3_ENDPOINT_URL`, `S3_REGION`, `S3_BUCKET` и `S3_KEY`.
 
 ## Данные
 
