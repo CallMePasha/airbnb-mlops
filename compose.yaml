@@ -7,3 +7,16 @@ services:
     env_file: .env
     volumes:
       - ./artifacts:/artifacts
+
+  api:
+    image: airbnb-mlops-api
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    volumes:
+      - ./artifacts:/artifacts:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      train:
+        condition: service_completed_successfully
