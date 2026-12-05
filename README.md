@@ -2,10 +2,6 @@
 
 Учебный проект по курсу ML/DLOps на основе данных Inside Airbnb.
 
-Ноутбук `notebooks/01_read_data.ipynb` читает данные из S3.
-В `notebooks/01_training.ipynb` обучается модель для предсказания цены жилья.
-В `notebooks/02_pipeline.ipynb` создаётся и сохраняется Pipeline.
-
 ## Структура проекта
 
 ```text
