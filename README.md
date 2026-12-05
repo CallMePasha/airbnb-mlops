@@ -13,6 +13,8 @@ notebooks/
   01_read_data.ipynb - чтение данных из S3
   01_training.ipynb  - обучение модели
   02_pipeline.ipynb  - обучение и сохранение Pipeline
+src/
+  train.py           - пайплайн обучения
 .dockerignore        - исключения для Docker
 .env.example         - шаблон переменных окружения
 .gitignore           - исключения Git
@@ -20,7 +22,6 @@ compose.yaml         - запуск контейнера обучения
 Dockerfile.train     - образ для обучения
 pyproject.toml       - зависимости проекта
 requirements.txt     - зависимости для pip
-train.py             - пайплайн обучения
 uv.lock              - зафиксированные зависимости uv
 README.md            - описание проекта
 ```
