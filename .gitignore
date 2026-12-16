@@ -8,3 +8,5 @@ data/
 
 .env
 /artifacts/model.pkl
+/mlflow.db*
+/mlruns/
