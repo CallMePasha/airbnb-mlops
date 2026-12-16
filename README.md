@@ -10,6 +10,7 @@ notebooks/
   01_read_data.ipynb - чтение данных из S3
   01_training.ipynb  - обучение модели
   02_pipeline.ipynb  - обучение и сохранение Pipeline
+  03_mlflow.ipynb    - эксперименты с MLflow
 src/
   api.py             - API для предсказаний
   train.py           - пайплайн обучения

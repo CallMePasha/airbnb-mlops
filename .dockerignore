@@ -8,3 +8,5 @@ artifacts
 notebooks
 MLDLOps_materials
 AGENTS.md
+mlflow.db*
+mlruns
