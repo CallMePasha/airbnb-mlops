@@ -18,3 +18,4 @@ dependencies = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+cache_dir = "tests/.pytest_cache"
