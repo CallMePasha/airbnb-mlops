@@ -27,20 +27,18 @@ def read_s3_csv(bucket, key):
         return pd.read_csv(body)
 
 
-def main():
-    df = read_s3_csv(os.environ["S3_BUCKET"], os.environ["S3_KEY"])
+def prepare_data(df):
     df = df.drop(columns=["listing_id", "snapshot_date"])
     df = df.drop_duplicates()
 
-    numeric_columns = df.select_dtypes(include="number").drop(columns="price").columns.to_list()
-    category_columns = df.select_dtypes(include="str").columns.to_list()
-    X = df[numeric_columns + category_columns]
+    X = df.drop(columns="price")
     y = df["price"]
+    return X, y
 
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42
-    )
 
+def build_pipeline(X):
+    numeric_columns = X.select_dtypes(include="number").columns.to_list()
+    category_columns = X.select_dtypes(include="str").columns.to_list()
     numeric_pipeline = Pipeline([
         ("fill", SimpleImputer(strategy="median")),
         ("scale", StandardScaler()),
@@ -57,7 +55,18 @@ def main():
         ("prepare", preprocessor),
         ("model", Ridge(alpha=1.0)),
     ])
+    return pipeline
 
+
+def main():
+    df = read_s3_csv(os.environ["S3_BUCKET"], os.environ["S3_KEY"])
+    X, y = prepare_data(df)
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42
+    )
+
+    pipeline = build_pipeline(X_train)
     pipeline.fit(X_train, y_train)
     predictions = pipeline.predict(X_test)
 

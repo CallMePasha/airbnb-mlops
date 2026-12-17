@@ -14,6 +14,7 @@ notebooks/
 src/
   api.py             - API для предсказаний
   train.py           - пайплайн обучения
+tests/               - тесты проекта
 .dockerignore        - исключения для Docker
 .env.example         - шаблон переменных окружения
 .gitignore           - исключения Git
@@ -112,4 +113,10 @@ docker compose up --build
 curl -X POST http://localhost:8000/predict \
   -H "Content-Type: application/json" \
   -d '{"latitude":51.43411,"longitude":-0.16102,"accommodates":2,"bathrooms":1,"bedrooms":1,"beds":1,"minimum_nights":1,"neighbourhood_cleansed":"Wandsworth","property_type":"Entire serviced apartment","room_type":"Entire home/apt"}'
+```
+
+## Запуск тестов
+
+```bash
+pytest
 ```
