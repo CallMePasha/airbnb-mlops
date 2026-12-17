@@ -6,6 +6,8 @@
 ## Структура проекта
 
 ```text
+.github/workflows/
+  tests.yml          - автоматический запуск тестов
 notebooks/
   01_read_data.ipynb - чтение данных из S3
   01_training.ipynb  - обучение модели
