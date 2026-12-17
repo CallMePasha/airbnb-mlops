@@ -6,10 +6,12 @@ import pandas as pd
 from fastapi import FastAPI, Request
 from pydantic import BaseModel, ConfigDict, FiniteFloat
 
+MODEL_PATH = Path("/artifacts/model.pkl")
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    with Path("/artifacts/model.pkl").open("rb") as file:
+    with MODEL_PATH.open("rb") as file:
         app.state.model = pickle.load(file)
     yield
 
