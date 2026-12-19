@@ -15,6 +15,7 @@ notebooks/
   03_mlflow.ipynb    - эксперименты с MLflow
 src/
   api.py             - API для предсказаний
+  app.py             - анализ предсказаний
   train.py           - пайплайн обучения
 tests/               - тесты проекта
 .dockerignore        - исключения для Docker
@@ -122,3 +123,12 @@ curl -X POST http://localhost:8000/predict \
 ```bash
 pytest
 ```
+
+## Анализ предсказаний
+
+```bash
+streamlit run src/app.py
+```
+
+Загрузите один или два CSV со столбцом `prediction`.
+Локальные CSV с предсказаниями хранятся в папке `data/`.
